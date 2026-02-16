@@ -20,7 +20,7 @@ const userschema = new mongoose.Schema({
     },
     userid : {
         type : String,
-        required : [true,'please enetr your']
+        required : [true,'please enter your userid']
     }
  
 

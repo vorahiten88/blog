@@ -12,7 +12,7 @@ exports.authCheck = async (req, res ,next) => {
     const tokenverify = jwt.verify(token , "ten")
     console.log(tokenverify);
 
-    if(!tokenverify) throw new Error ('Invali token')
+    if(!tokenverify) throw new Error ('Invalid token')
     
     
 
@@ -28,7 +28,7 @@ exports.authCheck = async (req, res ,next) => {
      
   }
   catch(error){
-         res.status(404).json({
+         res.status(500).json({
       status: "Failed",
       message: error.message
     });

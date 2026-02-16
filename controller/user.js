@@ -17,7 +17,7 @@ exports.pageview = async(req,res) =>{
       data: alldata
     });
     }catch(error){
-      res.status(404).json({
+      res.status(500).json({
       status: "fail",
       message: error.message
     });
@@ -34,13 +34,13 @@ exports.createdata = async(req,res) =>{
     passdata.password = await bcrypt.hash(passdata.password,10)
     const data = await user.create(passdata)
 
-    res.status(200).json({
+    res.status(201).json({
       status: "success",
       message: "data create successfull",
       data: data
     });
     }catch(error){
-      res.status(404).json({
+      res.status(500).json({
       status: "fail",
       message: error.message
     });
@@ -90,7 +90,7 @@ exports.login = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(400).json({
+    res.status(500).json({
       status: "failed",
       message: error.message
     });

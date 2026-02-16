@@ -8,7 +8,7 @@ const userschema = new mongoose.Schema({
     email: {
         type: String,
         required: [true, 'please enter your Email'],
-        unique: [true,"this email already exits,please different one"]
+        unique: [true,"This Email already exists. Please use a different one."]
     },
     password: {
         type: String,
