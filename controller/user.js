@@ -2,28 +2,23 @@ const user = require("../model/user")
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
-exports.pageview = async(req,res) =>{
-    try{
+exports.pageview = async (req, res) => {
+  try {
     //  const role = req.body.role; 
-
- 
-
-
     const alldata = await user.find();
-
     res.status(200).json({
       status: "success",
       message: "data find successfull",
       data: alldata
     });
-    }catch(error){
-      res.status(500).json({
+  } catch (error) {
+    res.status(500).json({
       status: "fail",
       message: error.message
     });
 
-    }
-    
+  }
+
 }
 exports.createdata = async (req, res) => {
   try {
@@ -91,7 +86,7 @@ exports.login = async (req, res) => {
       $or: [
         { name: passdata.name },
         { email: passdata.email },
-        
+
       ]
     });
 
@@ -111,13 +106,13 @@ exports.login = async (req, res) => {
     if (!passVerify) {
       throw new Error("Invalid password");
     }
-    const token = jwt.sign({id : emailVerify._id},'ten')
+    const token = jwt.sign({ id: emailVerify._id }, 'ten')
 
     res.status(200).json({
       status: "success",
       message: "Login user Success",
-      
-      data: emailVerify,token
+
+      data: emailVerify, token
     });
 
   } catch (error) {

@@ -20,7 +20,6 @@ exports.authCheck = async (req, res ,next) => {
     // console.log(userVerify);
 
     if(!userVerify) throw new Error('Invalid User')
-
         req.userid = userVerify._id
        
         

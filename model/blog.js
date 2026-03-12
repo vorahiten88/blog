@@ -19,8 +19,8 @@ const userschema = new mongoose.Schema({
         required: [true, 'please enter your image']
     },
     userid : {
-        type : String,
-        required : [true,'please enter your userid']
+         type : mongoose.Schema.Types.ObjectId,
+         ref : 'Registration'
     }
  
 
