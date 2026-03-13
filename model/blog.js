@@ -22,8 +22,6 @@ const userschema = new mongoose.Schema({
          type : mongoose.Schema.Types.ObjectId,
          ref : 'Registration'
     }
- 
-
-})
+ })
 
 module.exports = mongoose.model("blog", userschema)
