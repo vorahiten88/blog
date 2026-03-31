@@ -111,12 +111,11 @@ exports.login = async (req, res) => {
     res.status(200).json({
       status: "success",
       message: "Login user Success",
-
-      data: emailVerify, token
+      data: emailVerify,token
     });
 
   } catch (error) {
-    res.status(500).json({
+    res.status(401).json({
       status: "failed",
       message: error.message
     });
